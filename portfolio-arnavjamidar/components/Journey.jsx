@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Code2, FileBraces, Forklift, Gamepad, GraduationCap, Laptop, Laptop2, Rocket, Volleyball } from 'lucide-react';
+import { BrainCircuit, Code2, FileBraces, Forklift, Gamepad, GraduationCap, Laptop, Laptop2, Rocket, Volleyball } from 'lucide-react';
 
 // --- YOUR JOURNEY DATA ---
 const journeyData = [
@@ -65,10 +65,18 @@ const journeyData = [
   {
     id: 8,
     year: "2026",
-    title: "Looking Ahead",
-    description: "Currently seeking Summer 2026 software engineering internships to apply my academic knowledge to scalable, real-world systems. Also actively learning foundations of machine learning and AI to stay at the forefront of technology.",
-    icon: <Laptop2 size={24} className="text-amber-600" />,
+    title: "CustomPetNet (IMLO)",
+    description: "Engineered a custom ResNet-9 deep learning model from scratch in PyTorch for 37-breed pet classification on the Oxford-IIIT dataset for my Machine Learning and Optimisation module at York. Achieved high accuracy under a strict 30-epoch constraint without pre-trained weights.",
+    icon: <BrainCircuit size={24} className="text-amber-600" />,
     align: "right"
+  },
+  {
+    id: 9,
+    year: "2026",
+    title: "Looking Ahead",
+    description: "Currently seeking Summer 2027 software engineering internships to apply my academic knowledge to scalable, real-world systems. Also actively learning foundations of machine learning and AI to stay at the forefront of technology.",
+    icon: <Laptop2 size={24} className="text-amber-600" />,
+    align: "left"
   }
 ];
 
@@ -91,11 +99,11 @@ export default function Journey() {
   return (
     // scroll-mt-24 ensures the fixed navbar doesn't cover the title when clicking the link!
     <section id="journey" className="py-24 px-6 bg-slate-50 min-h-screen relative overflow-hidden" ref={containerRef}>
-      
+
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-20">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -103,7 +111,7 @@ export default function Journey() {
           >
             My Journey
           </motion.h2>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -116,12 +124,12 @@ export default function Journey() {
 
         {/* The Timeline Container */}
         <div className="relative">
-          
+
           {/* 1. The Background Line (Faded) */}
           <div className="absolute left-[28px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-gray-200"></div>
 
           {/* 2. The Animated Fluid Line (Draws on scroll) */}
-          <motion.div 
+          <motion.div
             style={{ scaleY }}
             className="absolute left-[28px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-0.5 bg-amber-500 origin-top z-10"
           ></motion.div>
@@ -130,9 +138,9 @@ export default function Journey() {
           <div className="space-y-12 md:space-y-24">
             {journeyData.map((item, index) => (
               <div key={item.id} className="relative flex flex-col md:flex-row items-start md:items-center justify-between">
-                
+
                 {/* Center Node (The Icon) */}
-                <motion.div 
+                <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true, margin: "-100px" }}

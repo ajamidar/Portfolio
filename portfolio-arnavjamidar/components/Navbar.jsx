@@ -19,7 +19,7 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 md:px-12 backdrop-blur-md bg-linear-to-b from-[#ffc09358] to-[#e8e8e809] ">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
-        
+
         {/* 1. Left Section: Logo / Name */}
         <div className="text-2xl font-serif font-bold tracking-tight text-gray-900 z-50">
           <a href="/#home">
@@ -29,7 +29,7 @@ export default function Navbar() {
 
         {/* 2. Center Section: Desktop Floating Pill (Hidden on Mobile) */}
         <div className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2 bg-white/60 backdrop-blur-md border border-gray-200/50 shadow-sm rounded-full px-2 py-1.5">
-          <div 
+          <div
             className="flex items-center gap-2"
             onMouseLeave={() => setHoveredLink(null)}
           >
@@ -59,10 +59,10 @@ export default function Navbar() {
 
         {/* 3. Right Section: Actions & Mobile Toggle */}
         <div className="flex items-center gap-3 z-50">
-          
+
           {/* Desktop Contact Button */}
-          <a 
-            href="/Arnav%20Jamidar%20CV%20-%2024.02.2026.pdf" 
+          <a
+            href="/Arnav%20Jamidar%20CV%20-%20October%202026.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden md:flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-gray-900 transition-all border border-gray-300 rounded-full hover:bg-[#fafafa8d] 
@@ -72,7 +72,7 @@ export default function Navbar() {
           </a>
 
           {/* Mobile Hamburger Toggle */}
-          <button 
+          <button
             className="md:hidden p-2 text-gray-600 hover:bg-[#ffc09358] hover:rounded-full"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -103,8 +103,8 @@ export default function Navbar() {
                 </Link>
               ))}
               <hr className="border-gray-100" />
-              <a 
-                href="/Arnav%20Jamidar%20CV%20-%2024.02.2026.pdf" 
+              <a
+                href="/Arnav%20Jamidar%20CV%20-%20October%202026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}

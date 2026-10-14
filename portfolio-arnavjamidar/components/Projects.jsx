@@ -34,6 +34,16 @@ const projectsData = [
   },
   {
     id: 3,
+    title: "CustomPetNet: Fine-Grained 37-Breed Pet Classification",
+    description: "A custom deep convolutional neural network (ResNet-9) built from scratch in PyTorch to classify 37 cat and dog breeds from the Oxford-IIIT Pet dataset. Engineered under strict computational constraints—no pre-trained weights and a 30-epoch training limit—leveraging residual connections, an input prep block, and OneCycleLR super-convergence.",
+    tech: ["PyTorch", "Python", "Deep Learning", "CNN / ResNet", "Computer Vision", "NumPy", "Matplotlib"],
+    github: "https://github.com/ajamidar/imlo-coursework",
+    images: [
+      "/custompetnet-1.png",
+    ]
+  },
+  {
+    id: 4,
     title: "PremStats - Premier League StatFinder",
     description: "A Java-based Spring Boot application backed by PostgreSQL, designed to give football analysts, fans, and developers rich access to Premier League player and team statistics. The system ingests real-time-esque scraped data via a Python scraping pipeline, normalizes it into CSV, and persists it for fast, filterable querying",
     tech: ["Java 17", "Spring Boot", "PostgreSQL", "Python", "BeautifulSoup", "pandas"],
@@ -47,7 +57,7 @@ const projectsData = [
     ]
   },
   {
-    id: 4,
+    id: 5,
     title: "FitMetrix - All-in-One Fitness Tracker",
     description: "A comprehensive fitness tracking application designed to help users manage and monitor their health journey. With secure authentication, personalized workout and diet plans, and visual progress tracking, FitMetrix offers a powerful, user-friendly solution to support fitness goals.",
     tech: ["Python", "MySQL", "SQLite3", "Tkinter", "Matplotlib"],
@@ -91,33 +101,37 @@ const ImageCarousel = ({ images }) => {
         ))}
       </div>
 
-      {/* Navigation Arrows (Show on Hover) */}
-      <div className="absolute inset-0 flex items-center justify-between p-2 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
-        <button 
-          onClick={prevImage}
-          className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <button 
-          onClick={nextImage}
-          className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
-        >
-          <ChevronRight size={20} />
-        </button>
-      </div>
+      {/* Navigation Arrows (Show on Hover if multiple images) */}
+      {images.length > 1 && (
+        <div className="absolute inset-0 flex items-center justify-between p-2 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+          <button 
+            onClick={prevImage}
+            className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button 
+            onClick={nextImage}
+            className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      )}
 
-      {/* Dots Indicator */}
-      <div className="absolute flex gap-1.5 bottom-3 left-1/2 -translate-x-1/2">
-        {images.map((_, index) => (
-          <div 
-            key={index} 
-            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-              currentIndex === index ? 'bg-white w-3' : 'bg-white/50'
-            }`}
-          />
-        ))}
-      </div>
+      {/* Dots Indicator (if multiple images) */}
+      {images.length > 1 && (
+        <div className="absolute flex gap-1.5 bottom-3 left-1/2 -translate-x-1/2">
+          {images.map((_, index) => (
+            <div 
+              key={index} 
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                currentIndex === index ? 'bg-white w-3' : 'bg-white/50'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -145,7 +159,7 @@ export default function Projects() {
         <div className="mb-16 text-center md:text-left">
           <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-4">My Projects</h2>
           <p className="text-slate-600 max-w-2xl text-lg">
-            A selection of my recent work, focusing on scalable backend systems and responsive, user-friendly front-end experiences.
+            A selection of my recent work, spanning machine learning, scalable backend architectures, and modern web applications.
           </p>
         </div>
 
@@ -169,24 +183,10 @@ export default function Projects() {
               {/* Bottom: Project Info */}
               <div className="p-6 md:p-8 flex flex-col flex-1">
                 
-                {/* Title and Links Row */}
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-rose-600 transition-colors">
-                    {project.title}
-                  </h3>
-                  <div className="flex gap-3 text-slate-400">
-                    {project.github && (
-                      <a href={project.github} target="_blank" rel="noreferrer" className="hover:text-slate-900 transition-colors">
-                        <Github size={20} />
-                      </a>
-                    )}
-                    {project.live && (
-                      <a href={project.live} target="_blank" rel="noreferrer" className="hover:text-rose-500 transition-colors">
-                        <ExternalLink size={20} />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                {/* Title */}
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-rose-600 transition-colors mb-3">
+                  {project.title}
+                </h3>
 
                 {/* Description */}
                 <p className="text-slate-600 mb-6 leading-relaxed flex-1">
@@ -194,7 +194,7 @@ export default function Projects() {
                 </p>
 
                 {/* Tech Stack Badges */}
-                <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-100">
+                <div className="flex flex-wrap gap-2 mb-6">
                   {project.tech.map((tech, index) => (
                     <span 
                       key={index} 
@@ -203,6 +203,32 @@ export default function Projects() {
                       {tech}
                     </span>
                   ))}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t border-slate-100">
+                  {project.github && (
+                    <a 
+                      href={project.github} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-xl transition-all shadow-sm"
+                    >
+                      <Github size={16} />
+                      View on Github
+                    </a>
+                  )}
+                  {project.live && (
+                    <a 
+                      href={project.live} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-white bg-slate-900 hover:bg-rose-600 rounded-xl transition-all shadow-sm"
+                    >
+                      <ExternalLink size={16} />
+                      Open demo
+                    </a>
+                  )}
                 </div>
 
               </div>

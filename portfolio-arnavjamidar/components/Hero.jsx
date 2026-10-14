@@ -14,12 +14,12 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 pt-32 md:pt-10 lg:pt-0 pb-20 md:pb-10 lg:pb-0 bg-slate-50 overflow-hidden"
+      className="relative min-h-[calc(100svh-1rem)] md:min-h-0 lg:min-h-screen flex items-center justify-center px-6 pt-28 sm:pt-32 md:pt-32 lg:pt-28 pb-16 sm:pb-20 md:pb-20 lg:pb-16 bg-slate-50 overflow-hidden"
     >
       {/* Subtle background glow effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[500px] bg-rose-100/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
-      <div className="max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12 md:gap-8">
+      <div className="max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-8 lg:gap-12 my-auto">
 
         {/* LEFT COLUMN: Text Content */}
         <motion.div
@@ -52,7 +52,7 @@ export default function Hero() {
             </Link>
 
             <a
-              href="/Arnav Jamidar CV - 24.02.2026.pdf"
+              href="/Arnav Jamidar CV - October 2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-7 py-3 text-sm font-medium text-slate-700 transition-colors bg-white border border-slate-200 rounded-full hover:bg-slate-50 hover:border-slate-300"

@@ -1,13 +1,47 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Layout, Server, Database, Wrench } from 'lucide-react';
+import { Layout, Server, Database, Wrench, BrainCircuit } from 'lucide-react';
 import { 
   SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss, 
   SiHtml5, SiCss3, SiNodedotjs, SiPython, SiOpenjdk,
   SiPostgresql, SiMysql, SiRedis, SiFirebase,
-  SiGit, SiGithub, SiDocker, SiLinux, SiGnubash, SiVercel, SiAmazon
+  SiGit, SiGithub, SiDocker, SiLinux, SiGnubash, SiVercel, SiAmazon,
+  SiPytorch
 } from 'react-icons/si';
+
+// Custom MATLAB Logo SVG component
+const MatlabIcon = ({ className = "w-4 h-4" }) => (
+  <svg 
+    viewBox="0 0 48 48" 
+    className={className} 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+    style={{ display: 'inline-block', verticalAlign: 'middle', width: '1em', height: '1em' }}
+  >
+    <defs>
+      <linearGradient id="matlab-grad-a" x1="22.645" x2="26.757" y1="10.881" y2="23.854" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#4adddf"/>
+        <stop offset="0.699" stopColor="#3f5352"/>
+        <stop offset="0.863" stopColor="#442729"/>
+      </linearGradient>
+      <linearGradient id="matlab-grad-b" x1="1" x2="37.775" y1="27.033" y2="27.033" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#4adddf"/>
+        <stop offset="0.792" stopColor="#3f5352"/>
+        <stop offset="1" stopColor="#442729"/>
+      </linearGradient>
+      <linearGradient id="matlab-grad-c" x1="11" x2="47" y1="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0.2" stopColor="#84360f"/>
+        <stop offset="0.5" stopColor="#df7610"/>
+        <stop offset="0.7" stopColor="#fd8a10"/>
+        <stop offset="1" stopColor="#b72f11"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#matlab-grad-a)" d="m21 27-7-6s1-1.5 2.5-3 2.736-1.852 4.5-3c3.511-2.284 6.5-12 11-12L21 27z"/>
+    <path fill="url(#matlab-grad-b)" d="M11 33.066 1 26l13-5 7.277 5.465L14 32.066z"/>
+    <path fill="url(#matlab-grad-c)" d="M32 3c5 0 13 27 15 34 0 0-7.017-6.63-11-6s-5.47 6.548-9.725 10.756C23.5 44.5 21 45 21 45s-.206-8.124-5-11c-2.5-1.5-5-1-5-1s6.049-2.901 9.474-8.174S28.5 3 32 3z"/>
+  </svg>
+);
 
 const techCategories = [
   {
@@ -36,6 +70,16 @@ const techCategories = [
   },
   {
     id: 3,
+    title: "Machine Learning",
+    icon: <BrainCircuit size={24} className="text-rose-500" />,
+    skills: [
+      { name: "Python", icon: <SiPython className="text-blue-500" /> },
+      { name: "PyTorch", icon: <SiPytorch className="text-orange-600" /> },
+      { name: "MATLAB", icon: <MatlabIcon className="text-orange-500" /> },
+    ],
+  },
+  {
+    id: 4,
     title: "Databases",
     icon: <Database size={24} className="text-purple-500" />,
     skills: [
@@ -46,7 +90,7 @@ const techCategories = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     title: "Tools & DevOps",
     icon: <Wrench size={24} className="text-orange-500" />,
     skills: [
