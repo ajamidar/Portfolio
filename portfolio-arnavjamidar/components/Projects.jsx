@@ -7,20 +7,6 @@ import { Github, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 const projectsData = [
   {
     id: 1,
-    title: "PrepIt: AI-Powered Job Interview Preparation Platform",
-    description: "An AI-powered platform designed to help you prepare for job interviews using voice AI agents, real-time feedback, and a modern user experience. Built with a cutting-edge tech stack, PrepIt makes interview practice seamless, personalized, and effective.",
-    tech: ["TypeScript", "Next.js", "Tailwind CSS", "Firebase", "Gemini API", "Vapi AI API"],
-    github: "https://github.com/ajamidar/PrepIt",
-    live: "https://prep-it-zeta.vercel.app/",
-    images: [
-      "/prepit-1.png",
-      "/prepit-2.png",
-      "/prepit-3.png",
-      "/prepit-4.png",
-    ]
-  },
-  {
-    id: 2,
     title: "GreenLink Logistics: Intelligent Logistics & Route Optimization Platform",
     description: "An enterprise-grade, full-stack logistics platform designed to solve the Vehicle Routing Problem (VRP) using a hybrid Java/Python architecture. It empowers businesses to optimize delivery routes, track drivers in real-time, and manage orders through a secure, modern dashboard.",
     tech: ["TypeScript", "Next.js", "Tailwind CSS", "Java 21", "Python", "Leaflet", "Spring Boot", "PostgreSQL", "AWS(EC2)", "Docker", "REST APIs"],
@@ -33,13 +19,27 @@ const projectsData = [
     ]
   },
   {
-    id: 3,
+    id: 2,
     title: "CustomPetNet: Fine-Grained 37-Breed Pet Classification",
     description: "A custom deep convolutional neural network (ResNet-9) built from scratch in PyTorch to classify 37 cat and dog breeds from the Oxford-IIIT Pet dataset. Engineered under strict computational constraints—no pre-trained weights and a 30-epoch training limit—leveraging residual connections, an input prep block, and OneCycleLR super-convergence.",
     tech: ["PyTorch", "Python", "Deep Learning", "CNN / ResNet", "Computer Vision", "NumPy", "Matplotlib"],
     github: "https://github.com/ajamidar/imlo-coursework",
     images: [
       "/custompetnet-1.png",
+    ]
+  },
+  {
+    id: 3,
+    title: "PrepIt: AI-Powered Job Interview Preparation Platform",
+    description: "An AI-powered platform designed to help you prepare for job interviews using voice AI agents, real-time feedback, and a modern user experience. Built with a cutting-edge tech stack, PrepIt makes interview practice seamless, personalized, and effective.",
+    tech: ["TypeScript", "Next.js", "Tailwind CSS", "Firebase", "Gemini API", "Vapi AI API"],
+    github: "https://github.com/ajamidar/PrepIt",
+    live: "https://prep-it-zeta.vercel.app/",
+    images: [
+      "/prepit-1.png",
+      "/prepit-2.png",
+      "/prepit-3.png",
+      "/prepit-4.png",
     ]
   },
   {
