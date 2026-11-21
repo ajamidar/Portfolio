@@ -2,7 +2,41 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Github, ExternalLink, ChevronLeft, ChevronRight, Server, BrainCircuit, Eye, BarChart3, Bot, Mic, Monitor, FileCode } from 'lucide-react';
+import {
+  SiTypescript, SiNextdotjs, SiTailwindcss, SiOpenjdk, SiPython,
+  SiLeaflet, SiSpringboot, SiPostgresql, SiAmazon, SiDocker,
+  SiPytorch, SiNumpy, SiFirebase, SiPandas, SiMysql, SiSqlite
+} from 'react-icons/si';
+
+const techIcons = {
+  "TypeScript": <SiTypescript className="text-blue-600" />,
+  "Next.js": <SiNextdotjs className="text-black" />,
+  "Tailwind CSS": <SiTailwindcss className="text-cyan-500" />,
+  "Java 21": <SiOpenjdk className="text-red-600" />,
+  "Java 17": <SiOpenjdk className="text-red-600" />,
+  "Python": <SiPython className="text-blue-500" />,
+  "Leaflet": <SiLeaflet className="text-green-600" />,
+  "Spring Boot": <SiSpringboot className="text-green-600" />,
+  "PostgreSQL": <SiPostgresql className="text-blue-700" />,
+  "AWS(EC2)": <SiAmazon className="text-orange-500" />,
+  "Docker": <SiDocker className="text-blue-500" />,
+  "REST APIs": <Server size={14} className="text-slate-600" />,
+  "PyTorch": <SiPytorch className="text-orange-600" />,
+  "Deep Learning": <BrainCircuit size={14} className="text-rose-500" />,
+  "CNN / ResNet": <BrainCircuit size={14} className="text-purple-600" />,
+  "Computer Vision": <Eye size={14} className="text-indigo-500" />,
+  "NumPy": <SiNumpy className="text-blue-600" />,
+  "Matplotlib": <BarChart3 size={14} className="text-amber-600" />,
+  "Firebase": <SiFirebase className="text-yellow-500" />,
+  "Gemini API": <Bot size={14} className="text-blue-500" />,
+  "Vapi AI API": <Mic size={14} className="text-emerald-500" />,
+  "BeautifulSoup": <FileCode size={14} className="text-emerald-600" />,
+  "pandas": <SiPandas className="text-indigo-900" />,
+  "MySQL": <SiMysql className="text-blue-600" />,
+  "SQLite3": <SiSqlite className="text-sky-600" />,
+  "Tkinter": <Monitor size={14} className="text-slate-600" />,
+};
 
 const projectsData = [
   {
@@ -85,7 +119,7 @@ const ImageCarousel = ({ images }) => {
   };
 
   return (
-    <div className="relative overflow-hidden bg-gray-100 rounded-t-2xl aspect-video group">
+    <div className="relative overflow-hidden bg-slate-100/60 backdrop-blur-md border-b border-white/70 rounded-t-2xl aspect-video group">
       {/* Sliding Track */}
       <div 
         className="flex h-full transition-transform duration-500 ease-out"
@@ -105,14 +139,18 @@ const ImageCarousel = ({ images }) => {
       {images.length > 1 && (
         <div className="absolute inset-0 flex items-center justify-between p-2 transition-opacity duration-300 opacity-0 group-hover:opacity-100">
           <button 
+            type="button"
+            suppressHydrationWarning
             onClick={prevImage}
-            className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
+            className="p-1.5 text-gray-800 transition-all bg-white/65 backdrop-blur-md border border-white/80 rounded-full hover:bg-white/95 hover:scale-110 shadow-sm"
           >
             <ChevronLeft size={20} />
           </button>
           <button 
+            type="button"
+            suppressHydrationWarning
             onClick={nextImage}
-            className="p-1.5 text-gray-800 transition-colors bg-white/80 backdrop-blur-sm rounded-full hover:bg-white shadow-sm"
+            className="p-1.5 text-gray-800 transition-all bg-white/65 backdrop-blur-md border border-white/80 rounded-full hover:bg-white/95 hover:scale-110 shadow-sm"
           >
             <ChevronRight size={20} />
           </button>
@@ -121,7 +159,7 @@ const ImageCarousel = ({ images }) => {
 
       {/* Dots Indicator (if multiple images) */}
       {images.length > 1 && (
-        <div className="absolute flex gap-1.5 bottom-3 left-1/2 -translate-x-1/2">
+        <div className="absolute flex gap-1.5 px-2.5 py-1 bg-slate-900/30 backdrop-blur-md border border-white/20 rounded-full bottom-3 left-1/2 -translate-x-1/2">
           {images.map((_, index) => (
             <div 
               key={index} 
@@ -152,7 +190,11 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="scroll-mt-24 py-0 px-6 bg-slate-50 min-h-screen flex flex-col justify-center">
+    <section id="projects" className="relative scroll-mt-24 py-0 px-6 bg-slate-50 min-h-screen flex flex-col justify-center overflow-hidden">
+      {/* Subtle Ambient Glows for Glassmorphism Depth */}
+      <div className="absolute top-20 right-1/4 w-[28rem] h-[28rem] bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute bottom-1/4 left-10 w-[28rem] h-[28rem] bg-sky-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
+
       <div className="max-w-6xl mx-auto w-full">
         
         {/* Section Header */}
@@ -175,7 +217,7 @@ export default function Projects() {
             <motion.div 
               key={project.id} 
               variants={cardVariants}
-              className="flex flex-col bg-white border border-slate-100 rounded-2xl shadow-sm hover:shadow-xl hover:border-slate-200 transition-all duration-300 group"
+              className="flex flex-col bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl shadow-[0_8px_32px_0_rgba(15,23,42,0.06)] hover:shadow-[0_16px_48px_0_rgba(15,23,42,0.12)] hover:bg-white/75 hover:border-white transition-all duration-300 group"
             >
               {/* Top: The Image Carousel */}
               <ImageCarousel images={project.images} />
@@ -198,21 +240,22 @@ export default function Projects() {
                   {project.tech.map((tech, index) => (
                     <span 
                       key={index} 
-                      className="px-3 py-1 text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-full"
+                      className="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 bg-white/55 backdrop-blur-md border border-white/80 shadow-2xs rounded-full hover:bg-white/90 hover:border-white hover:shadow-sm hover:scale-105 transition-all cursor-default flex items-center gap-2"
                     >
+                      {techIcons[tech] && <span className="text-sm sm:text-base shrink-0 flex items-center">{techIcons[tech]}</span>}
                       {tech}
                     </span>
                   ))}
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-3 mt-auto pt-4 border-t border-slate-200/50">
                   {project.github && (
                     <a 
                       href={project.github} 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-xl transition-all shadow-sm"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-slate-800 bg-white/60 backdrop-blur-md border border-white/80 hover:bg-white/95 hover:border-white hover:text-slate-900 hover:scale-105 rounded-xl transition-all shadow-sm"
                     >
                       <Github size={16} />
                       View on Github
@@ -223,7 +266,7 @@ export default function Projects() {
                       href={project.live} 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-white bg-slate-900 hover:bg-rose-600 rounded-xl transition-all shadow-sm"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium text-white bg-slate-900/85 backdrop-blur-md border border-slate-700/70 hover:bg-rose-600/90 hover:border-rose-500/70 hover:scale-105 rounded-xl transition-all shadow-sm"
                     >
                       <ExternalLink size={16} />
                       Open demo

@@ -99,6 +99,9 @@ export default function Journey() {
   return (
     // scroll-mt-24 ensures the fixed navbar doesn't cover the title when clicking the link!
     <section id="journey" className="py-24 px-6 bg-slate-50 min-h-screen relative overflow-hidden" ref={containerRef}>
+      {/* Subtle Ambient Glows for Glassmorphism Depth */}
+      <div className="absolute top-1/4 right-10 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute bottom-1/4 left-10 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto">
         {/* Header */}
@@ -145,7 +148,7 @@ export default function Journey() {
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.1 }}
-                  className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-14 h-14 bg-white border-4 border-amber-100 rounded-full flex items-center justify-center z-20 shadow-md"
+                  className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-14 h-14 bg-white/75 backdrop-blur-xl border-2 border-white shadow-[0_8px_24px_0_rgba(217,119,6,0.15)] rounded-full flex items-center justify-center z-20"
                 >
                   {item.icon}
                 </motion.div>
@@ -180,9 +183,9 @@ function JourneyCard({ item, direction }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-amber-200 transition-all group"
+      className="bg-white/60 backdrop-blur-xl p-6 md:p-8 rounded-2xl shadow-[0_8px_32px_0_rgba(15,23,42,0.06)] border border-white/80 hover:shadow-[0_16px_48px_0_rgba(15,23,42,0.12)] hover:bg-white/75 hover:border-white transition-all duration-300 group"
     >
-      <span className="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-wider text-amber-700 uppercase bg-amber-100 rounded-full">
+      <span className="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-wider text-amber-800 uppercase bg-amber-100/70 backdrop-blur-md border border-amber-200/60 rounded-full">
         {item.year}
       </span>
       <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-amber-600 transition-colors">

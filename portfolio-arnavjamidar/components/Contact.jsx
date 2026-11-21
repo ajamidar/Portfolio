@@ -18,7 +18,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 bg-slate-50 min-h-screen flex items-center justify-center">
+    <section id="contact" className="relative py-24 px-6 bg-slate-50 min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Subtle Ambient Glows for Glassmorphism Depth */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
+
       <div className="max-w-6xl mx-auto w-full">
 
         <motion.div
@@ -47,7 +51,7 @@ export default function Contact() {
 
             <div className="space-y-6 mb-8">
               <a href="mailto:jamidararnav@gmail.com" className="flex items-center gap-4 text-slate-600 hover:text-amber-600 transition-colors group">
-                <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center group-hover:bg-amber-50 transition-colors">
+                <div className="w-12 h-12 bg-white/60 backdrop-blur-lg border border-white/80 shadow-sm rounded-full flex items-center justify-center group-hover:bg-amber-50/80 group-hover:scale-105 transition-all">
                   <Mail size={24} />
                 </div>
                 <div>
@@ -57,7 +61,7 @@ export default function Contact() {
               </a>
 
               <div className="flex items-center gap-4 text-slate-600">
-                <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-white/60 backdrop-blur-lg border border-white/80 shadow-sm rounded-full flex items-center justify-center">
                   <MapPin size={24} />
                 </div>
                 <div>
@@ -73,7 +77,7 @@ export default function Contact() {
                 href="https://github.com/arnavjamidar"
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-900 hover:text-white transition-all hover:scale-105"
+                className="w-12 h-12 bg-white/60 backdrop-blur-lg border border-white/80 shadow-sm rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-900/90 hover:border-slate-700 hover:text-white transition-all hover:scale-110 hover:shadow-md"
               >
                 <Github size={24} />
               </a>
@@ -81,7 +85,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/arnav-jamidar-569b89374/"
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center text-slate-600 hover:bg-[#0A66C2] hover:text-white transition-all hover:scale-105"
+                className="w-12 h-12 bg-white/60 backdrop-blur-lg border border-white/80 shadow-sm rounded-full flex items-center justify-center text-slate-700 hover:bg-[#0A66C2]/90 hover:border-[#0A66C2] hover:text-white transition-all hover:scale-110 hover:shadow-md"
               >
                 <Linkedin size={24} />
               </a>
@@ -89,7 +93,7 @@ export default function Contact() {
           </motion.div>
 
           {/* RIGHT COLUMN: The Form */}
-          <motion.div variants={itemVariants} className="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-sm">
+          <motion.div variants={itemVariants} className="bg-white/60 backdrop-blur-xl p-8 rounded-3xl border border-white/80 shadow-[0_8px_32px_0_rgba(15,23,42,0.06)]">
             <form action="https://formspree.io/f/mvzbvvrq" method="POST" className="flex flex-col gap-6">
 
               <div className="flex flex-col gap-2">
@@ -99,8 +103,9 @@ export default function Contact() {
                   name="name"
                   id="name"
                   required
+                  suppressHydrationWarning
                   placeholder="John Doe"
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                  className="px-4 py-3 rounded-xl border border-white/80 bg-white/60 backdrop-blur-md shadow-2xs focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all"
                 />
               </div>
 
@@ -111,8 +116,9 @@ export default function Contact() {
                   name="email"
                   id="email"
                   required
+                  suppressHydrationWarning
                   placeholder="youremail@example.com"
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors"
+                  className="px-4 py-3 rounded-xl border border-white/80 bg-white/60 backdrop-blur-md shadow-2xs focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all"
                 />
               </div>
 
@@ -123,14 +129,16 @@ export default function Contact() {
                   id="message"
                   rows="4"
                   required
+                  suppressHydrationWarning
                   placeholder="Hi Arnav, I came across your portfolio and wanted to reach out regarding..."
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-colors resize-none"
+                  className="px-4 py-3 rounded-xl border border-white/80 bg-white/60 backdrop-blur-md shadow-2xs focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all resize-none"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                className="mt-2 flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium text-white transition-all bg-gray-900 rounded-xl hover:bg-black hover:-translate-y-1 shadow-md shadow-gray-900/10 active:scale-95"
+                suppressHydrationWarning
+                className="mt-2 flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium text-white transition-all bg-slate-900/85 backdrop-blur-md border border-slate-700/70 rounded-xl hover:bg-slate-900 hover:-translate-y-1 shadow-[0_8px_20px_-4px_rgba(15,23,42,0.3)] active:scale-95"
               >
                 Send Message <Send size={18} />
               </button>
