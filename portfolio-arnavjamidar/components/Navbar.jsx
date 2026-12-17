@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Moon, ArrowUpRight, Menu, X } from 'lucide-react';
 
@@ -21,11 +22,18 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 md:px-12 backdrop-blur-md bg-linear-to-b from-[#ffc09358] to-[#e8e8e809] ">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
 
-        {/* 1. Left Section: Logo / Name */}
-        <div className="text-2xl font-serif font-bold tracking-tight text-gray-900 z-50">
-          <a href="/#home">
-            Arnav<span className="text-amber-600">'</span>s Portfolio
-          </a>
+        {/* 1. Left Section: Wordmark */}
+        <div className="z-50 shrink-0">
+          <Link href="/#home" aria-label="Arnav Jamidar - Home" className="block transition-transform duration-200 hover:scale-105">
+            <Image
+              src="/wordmark-nav.png"
+              alt="Arnav Jamidar"
+              width={274}
+              height={256}
+              priority
+              className="h-8 w-auto sm:h-9 lg:h-10"
+            />
+          </Link>
         </div>
 
         {/* 2. Center Section: Desktop Floating Pill (Hidden on Mobile/Tablet) */}
