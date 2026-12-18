@@ -98,7 +98,7 @@ export default function Journey() {
 
   return (
     // scroll-mt-24 ensures the fixed navbar doesn't cover the title when clicking the link!
-    <section id="journey" className="py-24 px-6 bg-slate-50 section-dark min-h-screen relative overflow-hidden" ref={containerRef}>
+    <section id="journey" className="py-24 px-6 bg-slate-50 light-grid section-dark min-h-screen relative overflow-hidden" ref={containerRef}>
       {/* Subtle Ambient Glows for Glassmorphism Depth */}
       <div className="absolute top-1/4 right-10 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 left-10 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
