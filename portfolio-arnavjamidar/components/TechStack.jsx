@@ -119,7 +119,7 @@ export default function TechStack() {
   };
 
   return (
-    <section id='tech' className="relative min-h-screen py-32 px-6 flex bg-slate-50 flex-col items-center justify-center overflow-hidden">
+    <section id='tech' className="relative min-h-screen py-32 px-6 flex bg-slate-50 dot-grid flex-col items-center justify-center overflow-hidden">
       {/* Subtle Ambient Glows for Glassmorphism Depth */}
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
@@ -129,15 +129,17 @@ export default function TechStack() {
         {/* Header */}
         <div className="text-center mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
             className="text-4xl md:text-5xl font-serif text-slate-900 mb-4"
           >
             My Tech Stack.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="text-slate-600 max-w-2xl mx-auto text-lg"
           >
@@ -150,7 +152,8 @@ export default function TechStack() {
           className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
         >
           {techCategories.map((category) => (
             <motion.div

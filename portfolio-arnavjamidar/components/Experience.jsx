@@ -79,7 +79,7 @@ export default function Experience() {
 
 
   return (
-    <section id="experience" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 bg-slate-50 flex flex-col justify-center">
+    <section id="experience" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 bg-slate-50 dot-grid flex flex-col justify-center">
       <div className="max-w-6xl mx-auto w-full">
 
         {/* Section Header */}

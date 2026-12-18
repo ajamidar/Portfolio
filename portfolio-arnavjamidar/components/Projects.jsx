@@ -190,7 +190,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="relative scroll-mt-24 py-0 px-6 bg-slate-50 min-h-screen flex flex-col justify-center overflow-hidden">
+    <section id="projects" className="relative scroll-mt-24 py-16 md:py-0 px-6 bg-slate-50 section-dark min-h-screen flex flex-col justify-center overflow-hidden">
       {/* Subtle Ambient Glows for Glassmorphism Depth */}
       <div className="absolute top-20 right-1/4 w-[28rem] h-[28rem] bg-rose-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 left-10 w-[28rem] h-[28rem] bg-sky-200/30 rounded-full blur-3xl -z-10 pointer-events-none" />

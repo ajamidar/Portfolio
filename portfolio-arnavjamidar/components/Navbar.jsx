@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Moon, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import ScrollProgress from './ScrollProgress';
 
 const navLinks = [
   { id: 'experience', label: 'Experience', href: '/#experience' },
@@ -17,8 +19,27 @@ const navLinks = [
 export default function Navbar() {
   const [hoveredLink, setHoveredLink] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState(null);
+
+  // Scroll-spy: highlight the nav link for the section crossing the viewport middle
+  useEffect(() => {
+    const els = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActiveId(e.target.id); });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    const home = document.getElementById('home');
+    const onScroll = () => { if (home && window.scrollY < home.offsetHeight * 0.4) setActiveId(null); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
+  }, []);
 
   return (
+    <>
+    <ScrollProgress />
     <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-4 md:px-12 backdrop-blur-md bg-linear-to-b from-[#ffc09358] to-[#e8e8e809] ">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
 
@@ -31,7 +52,7 @@ export default function Navbar() {
               width={274}
               height={256}
               priority
-              className="h-8 w-auto sm:h-9 lg:h-10"
+              className="wordmark h-8 w-auto sm:h-9 lg:h-10"
             />
           </Link>
         </div>
@@ -47,8 +68,9 @@ export default function Navbar() {
                 key={link.id}
                 href={link.href}
                 onMouseEnter={() => setHoveredLink(link.id)}
-                className="relative px-3.5 py-2 text-sm font-medium text-gray-900 transition-all rounded-full hover:font-medium 
-                         hover:bg-white/70 hover:shadow-sm hover:z-4 hover:scale-105 hover:text-gray-900 hover:transition-transform hover:duration-100 whitespace-nowrap"
+                aria-current={activeId === link.id ? 'true' : undefined}
+                className={`relative px-3.5 py-2 text-sm font-medium text-gray-900 transition-all ${activeId === link.id ? 'bg-white/90 shadow-sm ring-1 ring-rose-300/70' : ''} rounded-full hover:font-medium 
+                         hover:bg-white/70 hover:shadow-sm hover:z-4 hover:scale-105 hover:text-gray-900 hover:transition-transform hover:duration-100 whitespace-nowrap`}
               >
                 {hoveredLink === link.id && (
                   <motion.div
@@ -68,6 +90,8 @@ export default function Navbar() {
 
         {/* 3. Right Section: Actions & Mobile Toggle */}
         <div className="flex items-center gap-3 z-50">
+
+          <ThemeToggle />
 
           {/* Desktop Contact Button */}
           <a
@@ -126,5 +150,6 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </nav>
+    </>
   );
 }

@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100svh-1rem)] md:min-h-0 lg:min-h-screen flex items-center justify-center px-6 pt-28 sm:pt-32 md:pt-32 lg:pt-28 pb-16 sm:pb-20 md:pb-20 lg:pb-16 bg-slate-50 overflow-hidden"
+      className="relative min-h-[calc(100svh-1rem)] md:min-h-0 lg:min-h-screen flex items-center justify-center px-6 pt-28 sm:pt-32 md:pt-32 lg:pt-28 pb-16 sm:pb-20 md:pb-20 lg:pb-16 bg-slate-50 dot-grid overflow-hidden"
     >
       {/* Subtle background glow effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[500px] bg-rose-100/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
@@ -36,7 +36,7 @@ export default function Hero() {
 
           <motion.h1 variants={fadeUpVariants} className="text-3xl md:text-5xl lg:text-5xl font-serif text-slate-900 leading-tight mb-4">
             I&apos;m Arnav Jamidar👋.<br />
-            I engineer <span className="text-slate-500">elegant solutions</span> to <span className="text-slate-500">complex problems</span>.
+            I engineer <span className="accent-underline">elegant solutions</span> to <span className="text-slate-500">complex problems</span>.
           </motion.h1>
 
           <motion.p variants={fadeUpVariants} className="max-w-lg mx-auto md:mx-0 text-amber-900 md:text-lg font-semibold mb-8 leading-relaxed">

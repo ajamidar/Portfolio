@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -9,19 +11,139 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-serif);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-serif);
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Dark mode ----------
+   Components use hardcoded Tailwind palette classes, so in dark mode we
+   remap the palette variables (inverting the slate/gray scales) instead of
+   touching every class. */
+:root {
+  color-scheme: light;
+  --accent: #ff5a4d;      /* bold coral, used sparingly */
+  --accent-ink: #0f172a;
+}
+
+.dark,
+.section-dark {
+  color-scheme: dark;
+  --background: #0b0f1a;
+  --foreground: #e2e8f0;
+
+  --color-white: #151b2b;
+  --color-black: #f1f5f9;
+
+  --color-slate-50: #0b0f1a;
+  --color-slate-100: #121828;
+  --color-slate-200: #1e2638;
+  --color-slate-300: #2f3a52;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #a9b6c9;
+  --color-slate-700: #c3cddc;
+  --color-slate-800: #dbe2ec;
+  --color-slate-900: #f1f5f9;
+
+  --color-gray-200: #1e2638;
+  --color-gray-600: #a9b6c9;
+  --color-gray-700: #c3cddc;
+  --color-gray-800: #dbe2ec;
+  --color-gray-900: #f1f5f9;
+
+  --color-rose-50: #2a1520;
+  --color-rose-100: #3a1a28;
+  --color-rose-200: #5b2338;
+  --color-amber-50: #2a2113;
+  --color-amber-100: #3a2c14;
+  --color-amber-200: #5a4116;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-purple-700: #c4b5fd;
+}
+
+/* The wordmark is dark artwork on a transparent background */
+.dark .wordmark { filter: invert(1) hue-rotate(180deg); }
+
+body, nav, section {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Navbar warm gradient -> dark glass */
+.dark nav.fixed { background-image: linear-gradient(to bottom, #1a1226b0, #0b0f1a10); }
+
+h1, h2, h3 { font-optical-sizing: auto; letter-spacing: -0.01em; }
+
+/* ---------- Palette: alternating sections ---------- */
+/* Deep slate band: reuses the dark palette locally, even in light mode */
+.section-dark { color: #e2e8f0; }
+.dark .section-dark { --color-slate-50: #05070d; }
+
+/* Accent band: always the light palette on a coral background */
+.section-accent {
+  color-scheme: light;
+  background-color: var(--accent);
+  color: #0f172a;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #1e293b;
+  --color-slate-600: #1e293b;
+  --color-slate-700: #0f172a;
+  --color-slate-800: #0f172a;
+  --color-slate-900: #0f172a;
+  --color-gray-200: #e2e8f0;
+  --color-gray-600: #1e293b;
+  --color-gray-700: #0f172a;
+  --color-gray-800: #0f172a;
+  --color-gray-900: #0f172a;
+}
+
+/* Subtle dot grid on light sections */
+.dot-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dark .dot-grid {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.09) 1px, transparent 1px);
+}
+.section-dark.dot-grid {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.09) 1px, transparent 1px);
+}
+
+/* Fine film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark body::after { mix-blend-mode: screen; opacity: 0.05; }
+
+/* Coral highlighter for key words */
+.accent-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 100% 0.28em;
+  background-position: 0 92%;
 }
